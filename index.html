@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Noir Ember</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0a0a;--card:#151313;--line:#2a2523;--tx:#efe8e0;--mut:#9a8f86;--gold:#c8a15a;--red:#b4443a;--ok:#5a9a6b;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth;height:100%}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:300 16px/1.6 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:400;margin:0}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;justify-content:space-between;align-items:center;padding:18px 6vw;background:rgba(11,10,10,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:rgba(11,10,10,.85);z-index:10}
+.logo{font:600 22px 'Cormorant Garamond',serif;letter-spacing:.25em;text-transform:uppercase}
+nav a{color:var(--mut);text-decoration:none;margin-left:24px;font-size:12px;letter-spacing:.2em;text-transform:uppercase}nav a:hover{color:var(--gold)}
+.hero{min-height:88vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:60px 6vw;background:radial-gradient(ellipse at 50% 30%,#3a1d17 0,#0b0a0a 62%)}
+.hero h1{font-size:clamp(48px,9vw,120px);line-height:1;letter-spacing:.04em}.hero em{color:var(--gold)}
+.hero p{max-width:520px;color:var(--mut);margin:22px 0 34px}
+.btn{background:var(--gold);color:#120d06;border:0;padding:14px 34px;font:500 12px Inter,sans-serif;letter-spacing:.22em;text-transform:uppercase;cursor:pointer;border-radius:2px}
+.btn:hover{filter:brightness(1.12)}.btn.ghost{background:none;color:var(--gold);border:1px solid var(--gold)}.btn.sm{padding:7px 12px;font-size:10px}.btn.red{background:var(--red);color:#fff}.btn:disabled{opacity:.4;cursor:not-allowed}
+section{padding:90px 6vw;max-width:1100px;margin:auto}
+.eyebrow{color:var(--gold);font-size:11px;letter-spacing:.35em;text-transform:uppercase;margin-bottom:10px}
+h2{font-size:clamp(34px,5vw,56px);margin-bottom:34px}
+.menu{display:grid;gap:8px 60px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.menu h3{color:var(--gold);font-size:26px;margin:26px 0 8px;font-style:italic}
+.item{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line)}.item b{font-weight:400}.item small{display:block;color:var(--mut)}
+.panel{background:var(--card);border:1px solid var(--line);padding:30px;border-radius:4px}
+label{display:block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);margin:16px 0 6px}
+input,select,textarea{width:100%;background:#0e0c0c;border:1px solid var(--line);color:var(--tx);padding:12px;font:inherit;border-radius:2px}
+input:focus,select:focus,textarea:focus{outline:1px solid var(--gold)}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+.slots{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.slot{padding:10px 16px;border:1px solid var(--line);background:none;color:var(--tx);cursor:pointer;border-radius:2px;font:inherit}
+.slot.on{background:var(--gold);color:#120d06;border-color:var(--gold)}.slot:disabled{opacity:.3;text-decoration:line-through;cursor:not-allowed}
+.msg{margin-top:16px;padding:12px;border-left:3px solid var(--gold);background:#0e0c0c}.msg.err{border-color:var(--red)}.msg.ok{border-color:var(--ok)}
+footer{text-align:center;color:var(--mut);padding:50px 6vw;border-top:1px solid var(--line);font-size:13px}
+.hide{display:none!important}
+#admin{padding:40px 6vw;max-width:1200px;margin:auto}
+#admin .panel{margin-bottom:26px}#admin h3{font-size:28px;margin-bottom:14px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mut);font-weight:400;font-size:11px;letter-spacing:.15em;text-transform:uppercase}
+.wrap{overflow-x:auto}.tag{font-size:11px;padding:2px 8px;border:1px solid var(--ok);color:var(--ok);border-radius:10px}.tag.c{border-color:var(--red);color:var(--red)}
+.er{display:grid;grid-template-columns:1fr 1fr 90px auto;gap:8px;margin-bottom:8px}.er.m{grid-template-columns:90px 1fr 1.6fr 80px auto}
+@media(max-width:640px){.er,.er.m{grid-template-columns:1fr 1fr}nav a{margin-left:12px}}
+</style></head><body>
+<nav><div class="logo" id="navName">Noir Ember</div><div><a href="#" id="homeLink" class="hide">Site</a><a href="#menu">Menu</a><a href="#reserve">Reserve</a><a href="#admin" id="adminLink" class="hide">Admin</a></div></nav>
+
+<main id="site">
+<div class="hero"><div class="eyebrow" id="hTag"></div><h1 id="hName"></h1><p id="hAbout"></p><a href="#reserve"><button class="btn">Reserve a table</button></a></div>
+<section id="menu"><div class="eyebrow">The Menu</div><h2>Fire &amp; flavor</h2><div class="menu" id="menuBox"></div></section>
+<section id="reserve"><div class="eyebrow">Reservations</div><h2>Secure your evening</h2>
+<div class="panel"><div class="row">
+<div><label>Date</label><input type="date" id="rDate"></div>
+<div><label>Guests</label><select id="rParty"></select></div></div>
+<label>Available times</label><div class="slots" id="rSlots"></div>
+<div id="rForm" class="hide"><div class="row"><div><label>Name</label><input id="rName" maxlength="60"></div><div><label>Phone</label><input id="rPhone" maxlength="30"></div><div><label>Email</label><input id="rEmail" maxlength="80"></div></div>
+<label>Notes (allergies, occasion)</label><textarea id="rNotes" rows="2" maxlength="300"></textarea><br><br><button class="btn" id="rGo">Confirm reservation</button></div>
+<div id="rMsg"></div></div></section>
+</main>
+
+<main id="login" class="hide" style="max-width:420px;margin:12vh auto;padding:0 6vw"><div class="panel"><div class="eyebrow">Admin access</div><h3 style="font-size:32px">Enter password</h3><label>Password</label><input type="password" id="pw" autocomplete="off"><br><br><button class="btn" id="pwGo">Unlock</button><div id="pwMsg"></div></div></main>
+<main id="admin" class="hide">
+<div class="eyebrow">Admin panel</div><h2>Manage everything</h2>
+<div class="panel"><h3>Reservations</h3><div class="row"><div><label>Show</label><select id="aFilter"><option value="up">Upcoming</option><option value="all">All</option></select></div></div><br><div class="wrap"><table><thead><tr><th>When</th><th>Guest</th><th>Party</th><th>Table</th><th>Contact</th><th>Status</th><th></th></tr></thead><tbody id="aRes"></tbody></table></div></div>
+<div class="panel"><h3>Restaurant info</h3><div class="row"><div><label>Name</label><input id="cName"></div><div><label>Tagline</label><input id="cTag"></div><div><label>Phone</label><input id="cPhone"></div><div><label>Address</label><input id="cAddr"></div></div><label>About</label><textarea id="cAbout" rows="3"></textarea></div>
+<div class="panel"><h3>Hours &amp; booking rules</h3><div class="row"><div><label>Opens</label><input type="time" id="cOpen"></div><div><label>Last seating ends</label><input type="time" id="cClose"></div><div><label>Dining length (min)</label><input type="number" id="cDur" min="30" step="30"></div><div><label>Max party size</label><input type="number" id="cMax" min="1"></div><div><label>Days booking opens ahead</label><input type="number" id="cAhead" min="1"></div></div>
+<label>Closed dates (comma-separated YYYY-MM-DD)</label><input id="cClosed" placeholder="2026-12-25, 2026-12-31"><label>Closed weekdays (0=Sun … 6=Sat, comma-separated)</label><input id="cDow" placeholder="1"></div>
+<div class="panel"><h3>Tables</h3><div id="aTables"></div><button class="btn ghost sm" id="addT">+ Add table</button></div>
+<div class="panel"><h3>Menu</h3><div id="aMenu"></div><button class="btn ghost sm" id="addM">+ Add dish</button></div>
+<button class="btn" id="saveCfg">Save all changes</button> <span id="aMsg"></span> <button class="btn ghost" id="so" style="float:right">Sign out</button>
+<p style="color:var(--mut);font-size:13px;margin-top:20px">Tip: removing a table or changing hours never deletes existing bookings — cancel them above if needed. Phone bookings can be entered through the public Reserve form.</p>
+</main>
+<footer id="foot"></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DEF={name:'Noir Ember',tagline:'Fire · Smoke · Midnight',about:'Wood-fired plates and dark cocktails in an intimate, candlelit room.',phone:'(337) 555-0142',address:'12 Rue Minuit',open:'17:00',close:'23:00',dur:90,maxParty:8,ahead:60,closedDates:[],closedDow:[1],
+tables:[{id:'t1',name:'Table 1',cap:2},{id:'t2',name:'Table 2',cap:2},{id:'t3',name:'Table 3',cap:4},{id:'t4',name:'Table 4',cap:4},{id:'t5',name:'Booth',cap:6},{id:'t6',name:'Chef’s Table',cap:8}],
+menu:[{id:'m1',cat:'Starters',name:'Charred Octopus',desc:'smoked paprika, black garlic',price:'19'},{id:'m2',cat:'Starters',name:'Oysters Rockefeller',desc:'pernod, herb crumb',price:'22'},{id:'m3',cat:'Mains',name:'Dry-Aged Ribeye',desc:'bone marrow butter, cabernet jus',price:'68'},{id:'m4',cat:'Mains',name:'Ember Duck',desc:'cherry, fennel, cracked pepper',price:'44'},{id:'m5',cat:'Dessert',name:'Molten Dark Chocolate',desc:'sea salt, espresso cream',price:'15'}]};
+const SB_URL='YOUR_SUPABASE_URL',SB_KEY='YOUR_SUPABASE_ANON_KEY',ADMIN_EMAIL='admin@example.com';
+const sb=supabase.createClient(SB_URL,SB_KEY);
+let cfg=structuredClone(DEF),isAdmin=false,occ=new Set(),pick=null,draft=null,resList=[];
+const tm=s=>{const[a,b]=s.split(':').map(Number);return a*60+b},fm=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0'),ampm=m=>{const h=Math.floor(m/60);return((h+11)%12+1)+':'+String(m%60).padStart(2,'0')+(h<12?' AM':' PM')};
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const keysFor=(d,t,s)=>{const n=Math.ceil(cfg.dur/30),a=[];for(let i=0;i<n;i++)a.push(d+'_'+t+'_'+fm(s+i*30).replace(':',''));return a};
+function renderSite(){
+ $('#navName').textContent=$('#hName').textContent=cfg.name;$('#hTag').textContent=cfg.tagline;$('#hAbout').textContent=cfg.about;document.title=cfg.name;
+ $('#foot').innerHTML=esc(cfg.name)+' · '+esc(cfg.address)+' · '+esc(cfg.phone);
+ const cats={};cfg.menu.forEach(m=>(cats[m.cat]=cats[m.cat]||[]).push(m));
+ $('#menuBox').innerHTML=Object.entries(cats).map(([c,a])=>`<div><h3>${esc(c)}</h3>${a.map(m=>`<div class="item"><div><b>${esc(m.name)}</b><small>${esc(m.desc)}</small></div><span>$${esc(m.price)}</span></div>`).join('')}</div>`).join('');
+ const mx=Math.max(...cfg.tables.map(t=>t.cap),1),lim=Math.min(cfg.maxParty,mx),cur=$('#rParty').value||2;
+ $('#rParty').innerHTML=Array.from({length:lim},(_,i)=>`<option value="${i+1}">${i+1} ${i?'guests':'guest'}</option>`).join('');$('#rParty').value=Math.min(cur,lim);
+ const t=new Date();$('#rDate').min=iso(t);t.setDate(t.getDate()+cfg.ahead);$('#rDate').max=iso(t);
+ renderSlots();
+}
+function closedDay(d){const dt=new Date(d+'T12:00');return cfg.closedDates.includes(d)||cfg.closedDow.includes(dt.getDay())}
+function freeTable(d,s,party){const c=cfg.tables.filter(t=>t.cap>=party).sort((a,b)=>a.cap-b.cap);return c.find(t=>keysFor(d,t.id,s).every(k=>!occ.has(k)))}
+function renderSlots(){
+ const d=$('#rDate').value,box=$('#rSlots');pick=null;$('#rForm').classList.add('hide');
+ if(!d){box.innerHTML='<span style="color:var(--mut)">Choose a date to see times.</span>';return}
+ if(closedDay(d)){box.innerHTML='<span style="color:var(--mut)">We’re closed on this date.</span>';return}
+ const party=+$('#rParty').value,now=new Date(),isToday=d===iso(now),nm=now.getHours()*60+now.getMinutes();let h='';
+ for(let s=tm(cfg.open);s+cfg.dur<=tm(cfg.close);s+=30){const ok=!!freeTable(d,s,party)&&(!isToday||s>nm+30);h+=`<button class="slot" data-s="${s}" ${ok?'':'disabled'}>${ampm(s)}</button>`}
+ box.innerHTML=h||'<span style="color:var(--mut)">No times available.</span>';
+}
+async function loadBusy(){const d=$('#rDate').value;occ=new Set();if(!d)return;const{data,error}=await sb.rpc('get_busy',{d});if(error){$('#rMsg').innerHTML='<div class="msg err">Availability is unavailable right now.</div>';return}(data||[]).forEach(b=>{for(let m=b.start_min;m<b.end_min;m+=30)occ.add(d+'_'+b.table_id+'_'+fm(m).replace(':',''))})}
+async function watchDate(){await loadBusy();renderSlots()}
+$('#rDate').onchange=watchDate;$('#rParty').onchange=renderSlots;
+$('#rSlots').onclick=e=>{const b=e.target.closest('.slot');if(!b||b.disabled)return;document.querySelectorAll('.slot.on').forEach(x=>x.classList.remove('on'));b.classList.add('on');pick=+b.dataset.s;$('#rForm').classList.remove('hide');$('#rMsg').innerHTML=''};
+const msg=(t,c='')=>$('#rMsg').innerHTML=`<div class="msg ${c}">${esc(t)}</div>`;
+$('#rGo').onclick=async()=>{
+ const name=$('#rName').value.trim(),phone=$('#rPhone').value.trim(),email=$('#rEmail').value.trim();
+ if(!name||(!phone&&!email))return msg('Please add your name and a phone or email.','err');
+ const d=$('#rDate').value,party=+$('#rParty').value,btn=$('#rGo');btn.disabled=true;
+ try{
+  await loadBusy();
+  const cands=cfg.tables.filter(t=>t.cap>=party&&keysFor(d,t.id,pick).every(k=>!occ.has(k))).sort((a,b)=>a.cap-b.cap);
+  const rid=Math.random().toString(36).slice(2,8).toUpperCase();let done=false,fatal=false;
+  for(const t of cands){
+   const{error}=await sb.from('bookings').insert({id:rid,date:d,start_min:pick,end_min:pick+cfg.dur,party,table_id:t.id,table_name:t.name,name,phone,email,notes:$('#rNotes').value.trim()});
+   if(!error){done=true;break}
+   if(error.code!=='23P01'){fatal=true;break}
+  }
+  if(!done){await loadBusy();renderSlots();return msg(fatal?'We could not complete the booking. Please call us.':'Sorry — that time was just taken. Please choose another.','err')}
+  msg(`Confirmed! ${name}, party of ${party} on ${d} at ${ampm(pick)}. Your code: ${rid}`,'ok');$('#rForm').classList.add('hide');['rName','rPhone','rEmail','rNotes'].forEach(i=>$('#'+i).value='');
+  await loadBusy();renderSlots();
+ }finally{btn.disabled=false}};
+
+/* ---------- Admin ---------- */
+
+function fillAdmin(){
+ draft=structuredClone(cfg);
+ const m={cName:'name',cTag:'tagline',cPhone:'phone',cAddr:'address',cAbout:'about',cOpen:'open',cClose:'close',cDur:'dur',cMax:'maxParty',cAhead:'ahead'};
+ for(const[k,v]of Object.entries(m))$('#'+k).value=draft[v];
+ $('#cClosed').value=draft.closedDates.join(', ');$('#cDow').value=draft.closedDow.join(', ');drawEditors();
+}
+function drawEditors(){
+ $('#aTables').innerHTML=draft.tables.map((t,i)=>`<div class="er"><input data-t="${i}" data-f="name" value="${esc(t.name)}"><input disabled value="${esc(t.id)}"><input type="number" min="1" data-t="${i}" data-f="cap" value="${t.cap}"><button class="btn red sm" data-dt="${i}">Remove</button></div>`).join('');
+ $('#aMenu').innerHTML=draft.menu.map((m,i)=>`<div class="er m"><input data-m="${i}" data-f="cat" value="${esc(m.cat)}"><input data-m="${i}" data-f="name" value="${esc(m.name)}"><input data-m="${i}" data-f="desc" value="${esc(m.desc)}"><input data-m="${i}" data-f="price" value="${esc(m.price)}"><button class="btn red sm" data-dm="${i}">×</button></div>`).join('');
+}
+$('#aTables').oninput=e=>{const i=e.target.dataset.t;if(i!=null)draft.tables[i][e.target.dataset.f]=e.target.dataset.f==='cap'?Math.max(1,+e.target.value||1):e.target.value};
+$('#aMenu').oninput=e=>{const i=e.target.dataset.m;if(i!=null)draft.menu[i][e.target.dataset.f]=e.target.value};
+$('#aTables').onclick=e=>{const i=e.target.dataset.dt;if(i!=null){draft.tables.splice(i,1);drawEditors()}};
+$('#aMenu').onclick=e=>{const i=e.target.dataset.dm;if(i!=null){draft.menu.splice(i,1);drawEditors()}};
+$('#addT').onclick=()=>{draft.tables.push({id:'t'+Date.now().toString(36),name:'New table',cap:2});drawEditors()};
+$('#addM').onclick=()=>{draft.menu.push({id:'m'+Date.now().toString(36),cat:'Mains',name:'New dish',desc:'',price:'0'});drawEditors()};
+$('#saveCfg').onclick=async()=>{
+ const g=i=>$('#'+i).value,n=draft;
+ Object.assign(n,{name:g('cName'),tagline:g('cTag'),phone:g('cPhone'),address:g('cAddr'),about:g('cAbout'),open:g('cOpen'),close:g('cClose'),dur:Math.max(30,Math.round((+g('cDur')||90)/30)*30),maxParty:+g('cMax')||8,ahead:+g('cAhead')||60,
+ closedDates:g('cClosed').split(',').map(s=>s.trim()).filter(Boolean),closedDow:g('cDow').split(',').map(s=>s.trim()).filter(s=>s!==''&&!isNaN(s)).map(Number)});
+ try{const{error}=await sb.from('config').upsert({id:1,data:n});if(error)throw error;$('#aMsg').textContent='Saved ✓'}catch(e){$('#aMsg').textContent='Save failed: '+(e.code||e.message)}
+};
+function drawRes(){
+ const today=iso(new Date()),up=$('#aFilter').value==='up',l=resList.filter(r=>!up||r.date>=today).sort((a,b)=>(a.date+String(a.start_min).padStart(4,'0')).localeCompare(b.date+String(b.start_min).padStart(4,'0')));
+ $('#aRes').innerHTML=l.map(r=>`<tr><td>${esc(r.date)}<br>${ampm(r.start_min)}</td><td>${esc(r.name)}<br><small style="color:var(--mut)">${esc(r.notes)}</small></td><td>${r.party}</td><td>${esc(r.table_name)}</td><td>${esc(r.phone)}<br>${esc(r.email)}</td><td><span class="tag ${r.status==='cancelled'?'c':''}">${esc(r.status)}</span><br><small>${esc(r.id)}</small></td><td>${r.status!=='cancelled'?`<button class="btn ghost sm" data-c="${esc(r.id)}">Cancel</button> `:''}<button class="btn red sm" data-x="${esc(r.id)}">Delete</button></td></tr>`).join('')||'<tr><td colspan="7" style="color:var(--mut)">No reservations.</td></tr>';
+}
+async function loadRes(){const{data}=await sb.from('bookings').select('*');resList=data||[];drawRes()}
+$('#aFilter').onchange=drawRes;
+$('#aRes').onclick=async e=>{const c=e.target.dataset.c,x=e.target.dataset.x,id=c||x;if(!id)return;
+ const{error}=c?await sb.from('bookings').update({status:'cancelled'}).eq('id',id):await sb.from('bookings').delete().eq('id',id);
+ if(error)alert('Failed: '+error.message);loadRes()};
+function route(){const w=location.hash==='#admin',a=w&&isAdmin;$('#login').classList.toggle('hide',!(w&&!isAdmin));$('#admin').classList.toggle('hide',!a);$('#site').classList.toggle('hide',w);$('#homeLink').classList.toggle('hide',!w);if(a&&!draft)fillAdmin()}
+async function tryPw(){const{error}=await sb.auth.signInWithPassword({email:ADMIN_EMAIL,password:$('#pw').value});
+ if(error){$('#pwMsg').innerHTML='<div class="msg err">Incorrect password.</div>';return}
+ isAdmin=true;$('#pw').value='';await loadRes();route()}
+$('#pwGo').onclick=tryPw;$('#pw').onkeydown=e=>{if(e.key==='Enter')tryPw()};
+$('#so').onclick=async()=>{await sb.auth.signOut();isAdmin=false;draft=null;location.hash='';route()};
+addEventListener('hashchange',route);
+$('#homeLink').onclick=()=>{location.hash=''};
+renderSite();
+(async()=>{
+ const{data:{session}}=await sb.auth.getSession();isAdmin=!!session;
+ const{data}=await sb.from('config').select('data').eq('id',1).maybeSingle();
+ if(data&&data.data)cfg=Object.assign(structuredClone(DEF),data.data);
+ renderSite();watchDate();if(isAdmin)await loadRes();route();
+})();
+</script></body></html>
